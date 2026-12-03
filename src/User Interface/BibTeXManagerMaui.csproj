@@ -37,6 +37,8 @@
 		<!--<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>-->
 
 		<AppxPackageSigningEnabled>True</AppxPackageSigningEnabled>
+		<!-- WinUI checks resources.pri before the app-named index. Give the app index that name so it takes precedence over the Windows App Runtime index. -->
+		<ProjectPriFileName>resources.pri</ProjectPriFileName>
 		<WindowsPackageType>None</WindowsPackageType>
 		<WindowsAppSDKSelfContained Condition="'$(IsUnpackaged)' == 'true'">true</WindowsAppSDKSelfContained>
 		<SelfContained Condition="'$(IsUnpackaged)' == 'true'">true</SelfContained>
