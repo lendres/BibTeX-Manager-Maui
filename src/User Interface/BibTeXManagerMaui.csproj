@@ -77,10 +77,9 @@
 
 	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Maui" Version="13.0.0" />
-		<PackageReference Include="DigitalProduction.Maui.AppToolKit" Version="0.15.4" />
+		<PackageReference Include="DigitalProduction.Maui.AppToolKit" Version="0.15.5" />
 		<PackageReference Include="DigitalProduction.Maui.Images" Version="1.2.0" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
-		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.20" />
 	</ItemGroup>
 
 	<ItemGroup>
