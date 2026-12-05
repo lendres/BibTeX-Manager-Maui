@@ -28,6 +28,6 @@ https://www.jabref.org/
 
 ## Building
 
-Version 0.7.0 requires Windows, the .NET 10 SDK and MAUI workload, and the SDK's default C# 14 language version. Build the complete src/BibTeX Manager Maui.sln solution in Release configuration. The .NET 9 application version is no longer maintained.
+The current source requires Windows, the .NET 11 SDK and MAUI workload, and the SDK default C# language version. Build the complete src/BibTeX Manager Maui.sln solution in Release configuration. The .NET 10 application version is no longer maintained.
 
-The application uses DigitalProduction.BibTeXLibrary 0.10.0, DigitalProduction.Projects 0.2.0, DigitalProduction.Maui.AppToolKit 0.15.2 and DigitalProduction.Maui.Images 1.2.0. Restore these packages from the configured NuGet feeds; the upgrade builds them into the local NuGetTesting feed.
+Restore the published DigitalProduction packages from NuGet.org: BibTeXLibrary 0.11.0, Projects 0.3.0, Maui.AppToolKit 0.16.0 and Maui.Images 2.0.0.
