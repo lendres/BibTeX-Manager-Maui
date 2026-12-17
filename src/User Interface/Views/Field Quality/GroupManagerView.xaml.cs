@@ -47,7 +47,7 @@ public partial class GroupManagerView : ContentPage
 		await Shell.Current.GoToAsync("../", true, navigationParameter);
 	}
 
-	private async void OnNewFieldProcessingGroup(object sender, EventArgs eventArgs)
+	private async void OnNewFieldProcessingGroup(object? sender, EventArgs eventArgs)
 	{
 		GetNameViewModel	viewModel	= new(_viewModel.AvailableIncludeNames);
 		GetNameView			view		= new(viewModel);
@@ -59,7 +59,7 @@ public partial class GroupManagerView : ContentPage
 		}
 	}
 
-	private async void OnRenameFieldProcessingGroup(object sender, EventArgs eventArgs)
+	private async void OnRenameFieldProcessingGroup(object? sender, EventArgs eventArgs)
 	{
 		GetNameViewModel	viewModel	= new(_viewModel.SelectedFieldProcessingGroup!.Name, _viewModel.AvailableIncludeNames);
 		GetNameView			view		= new(viewModel);
@@ -71,7 +71,7 @@ public partial class GroupManagerView : ContentPage
 		}
 	}
 
-	private async void OnEditFieldProcessingGroup(object sender, EventArgs eventArgs)
+	private async void OnEditFieldProcessingGroup(object? sender, EventArgs eventArgs)
 	{
 		await Shell.Current.GoToAsync(nameof(FieldProcessorGroupView), true, new Dictionary<string, object>
 		{
@@ -79,7 +79,7 @@ public partial class GroupManagerView : ContentPage
 		});
 	}
 
-	private async void OnDeleteFieldProcessingGroup(object sender, EventArgs eventArgs)
+	private async void OnDeleteFieldProcessingGroup(object? sender, EventArgs eventArgs)
 	{
 		bool result = await DisplayAlertAsync("Delete", "Delete the selected item, do you wish to continue?", "Yes", "No");
 

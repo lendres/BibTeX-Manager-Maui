@@ -28,7 +28,7 @@ public partial class FieldProcessorGroupView : ContentPage
 
     #region Methods
 
-	private async void OnNewProcessor(object sender, EventArgs eventArgs)
+	private async void OnNewProcessor(object? sender, EventArgs eventArgs)
 	{
 		AddFieldProcessorViewModel	viewModel	= new();
 		AddFieldProcessorView		view		= new(viewModel);
@@ -44,7 +44,7 @@ public partial class FieldProcessorGroupView : ContentPage
 		}
 	}
 
-	private async void OnEditProcessor(object sender, EventArgs eventArgs)
+	private async void OnEditProcessor(object? sender, EventArgs eventArgs)
 	{
 		string viewName = _viewModel!.SelectedProcessorViewModel!.FieldProcessor.XsiType + "View";
 		await Shell.Current.GoToAsync(viewName, true, new Dictionary<string, object?>
@@ -54,7 +54,7 @@ public partial class FieldProcessorGroupView : ContentPage
 		});
 	}
 
-	private async void OnDeleteProcessor(object sender, EventArgs eventArgs)
+	private async void OnDeleteProcessor(object? sender, EventArgs eventArgs)
 	{
 		bool result = await DisplayAlertAsync("Delete", "Delete the selected item, do you wish to continue?", "Yes", "No");
 

@@ -57,7 +57,7 @@
 				PathClicked="OnRecentPathClicked"
 				PathNotFoundCommand="{Binding ShowRemovedMessageCommand}"
 				RecentPathsManagerService="{Binding RecentPathsManagerService}"/>
-			<MenuFlyoutItem Text="Exit" Clicked="OnExit"/>
+			<MenuFlyoutItem Text="Exit" Clicked="OnExitClicked"/>
 		</MenuBarItem>
 		
 		<!-- Edit. -->
