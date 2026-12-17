@@ -15,7 +15,7 @@ public partial class SettingsView : ContentPage
 		BindingContext	= viewModel;
 	}
 
-	async private void OnBrowseForAuxiliaryFileFile(object sender, EventArgs eventArgs)
+	async private void OnBrowseForAuxiliaryFileFile(object? sender, EventArgs eventArgs)
 	{
 		string result = await _filePicker.BrowseForBibliographyFile();
 		if (result != string.Empty)
@@ -24,7 +24,7 @@ public partial class SettingsView : ContentPage
 		}
 	}
 
-	async private void OnBrowseFieldOrderFile(object sender, EventArgs eventArgs)
+	async private void OnBrowseFieldOrderFile(object? sender, EventArgs eventArgs)
 	{
 		string result = await _filePicker.BrowseForFieldOrderFile();
 		if (result != string.Empty)
@@ -33,7 +33,7 @@ public partial class SettingsView : ContentPage
 		}
 	}
 
-	async private void OnBrowseFieldQualityFile(object sender, EventArgs eventArgs)
+	async private void OnBrowseFieldQualityFile(object? sender, EventArgs eventArgs)
 	{
 		string result = await _filePicker.BrowseForFieldQualityFile();
 		if (result != string.Empty)
@@ -42,7 +42,7 @@ public partial class SettingsView : ContentPage
 		}
 	}
 
-	async private void OnBrowseNameRemappingFile(object sender, EventArgs eventArgs)
+	async private void OnBrowseNameRemappingFile(object? sender, EventArgs eventArgs)
 	{
 		string result = await _filePicker.BrowseForNameRemappingFile();
 		if (result != string.Empty)
@@ -62,7 +62,7 @@ public partial class SettingsView : ContentPage
 		await Shell.Current.GoToAsync("../", true, navigationParameter);
 	}
 
-	async private void OnCancel(object sender, EventArgs eventArgs)
+	async private void OnCancel(object? sender, EventArgs eventArgs)
 	{
 		// Navigate back with a result.
 		Dictionary<string, object?> navigationParameter = new()

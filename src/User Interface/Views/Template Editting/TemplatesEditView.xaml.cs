@@ -45,7 +45,7 @@ public partial class TemplatesEditView : ContentPage
 		await Shell.Current.GoToAsync("../", true, navigationParameter);
 	}
 
-	async private void OnCancel(object sender, EventArgs eventArgs)
+	async private void OnCancel(object? sender, EventArgs eventArgs)
 	{
 		// Navigate back with a result.
 		Dictionary<string, object?> navigationParameter = new()
@@ -60,7 +60,7 @@ public partial class TemplatesEditView : ContentPage
 
 	#region Name Map Button Events
 
-	private async void OnNewNameMap(object sender, EventArgs eventArgs)
+	private async void OnNewNameMap(object? sender, EventArgs eventArgs)
 	{
 		TypeToTemplateViewModel viewModel	= new(_viewModel.Initializer.TypeNames);
 		TypeToTemplateView		view		= new(viewModel);
@@ -72,7 +72,7 @@ public partial class TemplatesEditView : ContentPage
 		}
 	}
 
-	private async void OnEditNameMap(object sender, EventArgs eventArgs)
+	private async void OnEditNameMap(object? sender, EventArgs eventArgs)
 	{
 		NameMap					nameMap		= new(_viewModel.SelectedItem!);
 		TypeToTemplateViewModel	viewModel	= new(nameMap, _viewModel.Initializer.TypeNames);
@@ -85,7 +85,7 @@ public partial class TemplatesEditView : ContentPage
 		}
 	}
 
-	async void OnDeleteNameMap(object sender, EventArgs eventArgs)
+	async void OnDeleteNameMap(object? sender, EventArgs eventArgs)
 	{
 		bool result = await DisplayAlertAsync("Delete", "Delete the selected item, do you wish to continue?", "Yes", "No");
 
@@ -101,7 +101,7 @@ public partial class TemplatesEditView : ContentPage
 
 	#region Templates
 
-	private async void OnNewTemplate(object sender, EventArgs eventArgs)
+	private async void OnNewTemplate(object? sender, EventArgs eventArgs)
 	{
 		GetNameViewModel	viewModel	= new(_viewModel.TemplateNames!.ToList());
 		GetNameView			view		= new(viewModel);
@@ -113,7 +113,7 @@ public partial class TemplatesEditView : ContentPage
 		}
 	}
 
-	private async void OnRenameTemplate(object sender, EventArgs eventArgs)
+	private async void OnRenameTemplate(object? sender, EventArgs eventArgs)
 	{
 		GetNameViewModel	viewModel	= new(_viewModel.SelectedTemplate!, _viewModel.TemplateNames!.ToList());
 		GetNameView			view		= new(viewModel);
@@ -125,7 +125,7 @@ public partial class TemplatesEditView : ContentPage
 		}
 	}
 
-	private async void OnDeleteTemplate(object sender, EventArgs eventArgs)
+	private async void OnDeleteTemplate(object? sender, EventArgs eventArgs)
 	{
 		if (_viewModel.IsCurrentTemplateInUse())
 		{

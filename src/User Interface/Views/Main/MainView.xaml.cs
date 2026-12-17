@@ -66,7 +66,7 @@ public partial class MainView : DigitalProductionMainPage
 
 	#region File
 
-	private async void OnNew(object sender, EventArgs eventArgs)
+	private async void OnNew(object? sender, EventArgs eventArgs)
 	{
 		if (await TryCloseProject())
 		{
@@ -83,7 +83,7 @@ public partial class MainView : DigitalProductionMainPage
 		await Open(eventArgs.Path);
 	}
 
-	async void OnOpen(object sender, EventArgs eventArgs)
+	async void OnOpen(object? sender, EventArgs eventArgs)
 	{
 		// Only proceed if the user actually selected a file.  If they cancelled, the file will be null or empty and we do nothing.
 		// If they did select a file, we try to close the current project. If that succeeds (they didn't cancel out of closing), then we open the new file.
@@ -106,7 +106,7 @@ public partial class MainView : DigitalProductionMainPage
 		}
 	}
 
-	async void OnSave(object sender, EventArgs eventArgs)
+	async void OnSave(object? sender, EventArgs eventArgs)
 	{
 		if (_viewModel.SavePathRequired)
 		{
@@ -122,7 +122,7 @@ public partial class MainView : DigitalProductionMainPage
 		}
 	}
 
-	private async void OnSaveAs(object sender, EventArgs eventArgs)
+	private async void OnSaveAs(object? sender, EventArgs eventArgs)
 	{
 		string? file = await _saveFilePicker.PickAsync(new PickOptions() { FileTypes=_filePicker.CreateBibliographyFilePickerFileType() } );
 		if (!string.IsNullOrEmpty(file))
@@ -138,9 +138,14 @@ public partial class MainView : DigitalProductionMainPage
 		}
 	}
 
-	private async void OnClose(object sender, EventArgs eventArgs)
+	private async void OnClose(object? sender, EventArgs eventArgs)
 	{
 		_ = await TryCloseProject();
+	}
+
+	private void OnExitClicked(object? sender, EventArgs eventArgs)
+	{
+		OnExit(sender ?? this, eventArgs);
 	}
 
 	private async Task<bool> TryCloseProject()
@@ -166,32 +171,32 @@ public partial class MainView : DigitalProductionMainPage
 
 	#region Edit
 
-	async void OnNewEntry(object sender, EventArgs eventArgs)
+	async void OnNewEntry(object? sender, EventArgs eventArgs)
 	{
 		GetActiveGridView().OnNewEntry(sender, eventArgs);
 	}
 
-	async void OnNewBibEntryFromTemplate(object sender, EventArgs eventArgs)
+	async void OnNewBibEntryFromTemplate(object? sender, EventArgs eventArgs)
 	{
 		_bibliographyEditView.OnNewBibEntryFromTemplate(sender, eventArgs);
 	}
 
-	async void OnEditEntry(object sender, EventArgs eventArgs)
+	async void OnEditEntry(object? sender, EventArgs eventArgs)
 	{
 		GetActiveGridView().OnEditEntry(sender, eventArgs);
 	}
 
-	async void OnDeleteEntry(object sender, EventArgs eventArgs)
+	async void OnDeleteEntry(object? sender, EventArgs eventArgs)
 	{
 		GetActiveGridView().OnDeleteEntry(sender, eventArgs);
 	}
 
-	async void OnFind(object sender, EventArgs eventArgs)
+	async void OnFind(object? sender, EventArgs eventArgs)
 	{
 		await ShowFindDialogBoxAsync();
 	}
 
-	async void OnFindNext(object sender, EventArgs eventArgs)
+	async void OnFindNext(object? sender, EventArgs eventArgs)
 	{
 		if (_viewModel.RequireSearchString)
 		{
@@ -240,7 +245,7 @@ public partial class MainView : DigitalProductionMainPage
 		};
 	}
 
-	private void OnScrollToSelection(object sender, EventArgs eventArgs)
+	private void OnScrollToSelection(object? sender, EventArgs eventArgs)
 	{
 		GetActiveGridView().OnScrollToSelection(sender, eventArgs);
 	}
@@ -249,22 +254,22 @@ public partial class MainView : DigitalProductionMainPage
 
     #region Settings
 
-    async void OnOptions(object sender, EventArgs eventArgs)
+    async void OnOptions(object? sender, EventArgs eventArgs)
     {
 		await Shell.Current.GoToAsync(nameof(SettingsView), true);
     }
 
-	async void OnEditBibliographyNameMapping(object sender, EventArgs eventArgs)
+	async void OnEditBibliographyNameMapping(object? sender, EventArgs eventArgs)
 	{
 		await Shell.Current.GoToAsync(nameof(NameMappingView), true);
 	}
 
-	async void OnEditBibliographyTemplates(object sender, EventArgs eventArgs)
+	async void OnEditBibliographyTemplates(object? sender, EventArgs eventArgs)
 	{
 		await Shell.Current.GoToAsync(nameof(TemplatesEditView), true);
 	}
 
-	async void OnConfigureFieldQualityProcessing(object sender, EventArgs eventArgs)
+	async void OnConfigureFieldQualityProcessing(object? sender, EventArgs eventArgs)
 	{
 		await Shell.Current.GoToAsync(nameof(GroupManagerView), true);
 	}
@@ -273,7 +278,7 @@ public partial class MainView : DigitalProductionMainPage
 
 	#region Tools
 
-	async void OnCheckFieldQuality(object sender, EventArgs eventArgs)
+	async void OnCheckFieldQuality(object? sender, EventArgs eventArgs)
 	{
 		bool breakNext = false;
 
@@ -309,7 +314,7 @@ public partial class MainView : DigitalProductionMainPage
 
 	#region Help
 
-	async void OnHelp(object sender, EventArgs eventArgs)
+	async void OnHelp(object? sender, EventArgs eventArgs)
 	{
 		System.Reflection.Assembly? entryAssembly = System.Reflection.Assembly.GetEntryAssembly();
 		System.Diagnostics.Debug.Assert(entryAssembly != null);
@@ -317,7 +322,7 @@ public partial class MainView : DigitalProductionMainPage
 		await Launcher.OpenAsync(url);
 	}
 
-	async void OnAbout(object sender, EventArgs eventArgs)
+	async void OnAbout(object? sender, EventArgs eventArgs)
 	{
 		AboutView1 view = new(new AboutViewModel(true));
 		_ = await Shell.Current.ShowPopupAsync<bool>(view, new PopupOptions { CanBeDismissedByTappingOutsideOfPopup = false, Shape = null, Shadow = null });

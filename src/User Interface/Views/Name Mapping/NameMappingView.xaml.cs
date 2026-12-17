@@ -36,7 +36,7 @@ public partial class NameMappingView : ContentPage
 		await Shell.Current.GoToAsync("../", true, navigationParameter);
 	}
 
-	private async void OnCancel(object sender, EventArgs eventArgs)
+	private async void OnCancel(object? sender, EventArgs eventArgs)
 	{
 		// Navigate back with a result.
 		Dictionary<string, object?> navigationParameter = new()
@@ -47,7 +47,7 @@ public partial class NameMappingView : ContentPage
 		await Shell.Current.GoToAsync("../", true, navigationParameter);
 	}
 
-	private async void OnNewBibliographyEntryMap(object sender, EventArgs eventArgs)
+	private async void OnNewBibliographyEntryMap(object? sender, EventArgs eventArgs)
 	{
 		GetNameViewModel	viewModel	= new(ViewModel.BibliographyEntryTypes!);
 		GetNameView			view		= new(viewModel);
@@ -59,7 +59,7 @@ public partial class NameMappingView : ContentPage
 		}
 	}
 
-	private async void OnRenameBibliographyEntryMap(object sender, EventArgs eventArgs)
+	private async void OnRenameBibliographyEntryMap(object? sender, EventArgs eventArgs)
 	{
 		GetNameViewModel	viewModel	= new(ViewModel.SelectedType!, ViewModel.BibliographyEntryTypes!);
 		GetNameView			view		= new(viewModel);
@@ -71,7 +71,7 @@ public partial class NameMappingView : ContentPage
 		}
 	}
 
-	private async void OnDeleteBibliographyEntryMap(object sender, EventArgs eventArgs)
+	private async void OnDeleteBibliographyEntryMap(object? sender, EventArgs eventArgs)
 	{
 		bool result = await DisplayAlertAsync("Delete", "Delete the selected item, do you wish to continue?", "Yes", "No");
 
@@ -81,7 +81,7 @@ public partial class NameMappingView : ContentPage
 		}
 	}
 
-	private async void OnNewFieldMap(object sender, EventArgs eventArgs)
+	private async void OnNewFieldMap(object? sender, EventArgs eventArgs)
 	{
 		NameMapViewModel	viewModel	= new(ViewModel.SelectedBibliographyEntryMap!.InUseTypes);
 		NameMapView			view		= new(viewModel);
@@ -93,7 +93,7 @@ public partial class NameMappingView : ContentPage
 		}
 	}
 
-	private async void OnEditFieldMap(object sender, EventArgs eventArgs)
+	private async void OnEditFieldMap(object? sender, EventArgs eventArgs)
 	{
 		NameMap				nameMap			= new(ViewModel.SelectedItem!);
 		NameMapViewModel	viewModel		= new(nameMap, ViewModel.SelectedBibliographyEntryMap!.InUseTypes);
@@ -106,7 +106,7 @@ public partial class NameMappingView : ContentPage
 		}
 	}
 
-	async void OnDeleteFieldMap(object sender, EventArgs eventArgs)
+	async void OnDeleteFieldMap(object? sender, EventArgs eventArgs)
 	{
 		bool result = await DisplayAlertAsync("Delete", "Delete the selected item, do you wish to continue?", "Yes", "No");
 

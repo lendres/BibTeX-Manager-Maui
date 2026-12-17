@@ -85,7 +85,7 @@ public abstract class BibliographyPartDataGridView<TViewModel, TPart> : Bibliogr
 		return searchResult;
 	}
 
-	public void OnScrollToSelection(object sender, EventArgs eventArgs)
+	public void OnScrollToSelection(object? sender, EventArgs eventArgs)
 	{
 		if (ViewModel.SelectedItem != null)
 		{
@@ -105,11 +105,11 @@ public abstract class BibliographyPartDataGridView<TViewModel, TPart> : Bibliogr
 		DataGrid.ScrollTo(ViewModel.SelectedItem!, ScrollToPosition.Center, AnimateScrollToSelection);
 	}
 
-	public abstract void OnNewEntry(object sender, EventArgs eventArgs);
+	public abstract void OnNewEntry(object? sender, EventArgs eventArgs);
 
-	public abstract void OnEditEntry(object sender, EventArgs eventArgs);
+	public abstract void OnEditEntry(object? sender, EventArgs eventArgs);
 
-	public async void OnDeleteEntry(object sender, EventArgs eventArgs)
+	public async void OnDeleteEntry(object? sender, EventArgs eventArgs)
 	{
 		bool result = await _dialogService.HostingPage!.DisplayAlertAsync("Delete", "Delete the selected item, do you wish to continue?", "Yes", "No");
 		if (result)

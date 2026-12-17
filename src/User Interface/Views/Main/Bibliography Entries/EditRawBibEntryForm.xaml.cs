@@ -20,7 +20,7 @@ public partial class EditRawBibEntryForm : ContentPage
 		BindingContext	= viewModel;
 	}
 
-	async public void OnSave(object sender, EventArgs eventArgs)
+	async public void OnSave(object? sender, EventArgs eventArgs)
 	{
 		_viewModel.CopyCiteKeyIfEnabled();
 
@@ -33,7 +33,7 @@ public partial class EditRawBibEntryForm : ContentPage
 		await Shell.Current.GoToAsync("../", true, navigationParameter);
 	}
 
-	async private void OnCancel(object sender, EventArgs eventArgs)
+	async private void OnCancel(object? sender, EventArgs eventArgs)
 	{
 		// Navigate back with a result.
 		Dictionary<string, object> navigationParameter = new()
@@ -44,18 +44,18 @@ public partial class EditRawBibEntryForm : ContentPage
 		await Shell.Current.GoToAsync("../", true, navigationParameter);
 	}
 
-	async void OnPaste(object sender, EventArgs eventArgs)
+	async void OnPaste(object? sender, EventArgs eventArgs)
 	{
 		await Paste();
 	}
 
-	async void OnPasteAndCheck(object sender, EventArgs eventArgs)
+	async void OnPasteAndCheck(object? sender, EventArgs eventArgs)
 	{
 		await Paste();
 		await CheckQuality();
 	}
 
-	async void OnCheckQuality(object sender, EventArgs eventArgs)
+	async void OnCheckQuality(object? sender, EventArgs eventArgs)
 	{
 		await CheckQuality();
 	}
